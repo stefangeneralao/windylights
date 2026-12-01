@@ -18,11 +18,11 @@ export function DeviceDetailHeader({
       >
         <ChevronLeft size={26} />
       </button>
-      <h1 className="text-[34px] leading-none font-black tracking-tight text-zinc-800">
+      <h1 lang="sv" className="min-w-0 text-[34px] leading-none font-black tracking-tight text-zinc-800 hyphens-auto wrap-break-word [hyphenate-limit-chars:11_4_6] [-webkit-hyphenate-limit-before:4] [-webkit-hyphenate-limit-after:6]">
         {name}
       </h1>
       {isOn !== undefined && isOn !== null && (
-        <div className="ml-auto flex items-center gap-2 mr-1">
+        <div className="ml-auto shrink-0 flex items-center gap-2 mr-1">
           <span
             className={`w-2 h-2 rounded-full ${isOn ? "bg-amber-400 shadow-[0_0_8px_rgba(253,224,71,0.8)]" : "bg-zinc-300"}`}
           />

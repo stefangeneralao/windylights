@@ -70,7 +70,7 @@ export function LampButton({ device, onStateChange }: Props) {
       <button
         onClick={handleToggle}
         disabled={loading}
-        className="flex-1 flex items-center gap-4 px-5 py-4 min-h-[64px]"
+        className="flex-1 min-w-0 flex items-center gap-4 px-5 max-[374px]:gap-2 max-[374px]:px-3 py-4 min-h-[64px]"
       >
         <span
           className={[
@@ -82,9 +82,9 @@ export function LampButton({ device, onStateChange }: Props) {
         >
           <Lightbulb size={18} fill={isOn ? "currentColor" : "none"} strokeWidth={isOn ? 2.5 : 1.6} />
         </span>
-        <span className="flex-1 text-left tracking-tight">
+        <span lang="sv" className="flex-1 min-w-0 text-left tracking-tight hyphens-auto wrap-break-word [hyphenate-limit-chars:11_4_6] [-webkit-hyphenate-limit-before:4] [-webkit-hyphenate-limit-after:6]">
           {device.name}
-          {unknown && <span className="ml-1 text-base opacity-50">…</span>}
+          {unknown && <span className="absolute ml-1 text-base opacity-50">…</span>}
         </span>
         <ToggleSwitch on={!!isOn} />
       </button>

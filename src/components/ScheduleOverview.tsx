@@ -70,7 +70,7 @@ function GanttRow({
   return (
     <div className="flex items-center gap-2.5 py-2">
       <div className="w-[88px] shrink-0 text-right">
-        <div className="text-[13px] font-bold text-zinc-800 truncate leading-tight">
+        <div lang="sv" className="text-[13px] font-bold text-zinc-800 leading-tight hyphens-auto wrap-break-word [hyphenate-limit-chars:11_4_6] [-webkit-hyphenate-limit-before:4] [-webkit-hyphenate-limit-after:6]">
           {deviceName}
         </div>
         <div className="text-[10px] font-semibold text-zinc-400 tabular-nums">
@@ -137,7 +137,7 @@ export function ScheduleOverview() {
   );
 
   return (
-    <main className="h-dvh bg-zinc-100 flex flex-col overflow-hidden">
+    <main className="min-h-dvh bg-zinc-100 flex flex-col">
       <div
         aria-hidden
         className="fixed inset-0 pointer-events-none"
@@ -291,7 +291,7 @@ export function ScheduleOverview() {
                         >
                           {r.action.toUpperCase()}
                         </span>
-                        <span className="flex-1 text-sm font-semibold text-zinc-700 truncate">
+                        <span lang="sv" className="flex-1 min-w-0 text-sm font-semibold text-zinc-700 hyphens-auto wrap-break-word [hyphenate-limit-chars:11_4_6] [-webkit-hyphenate-limit-before:4] [-webkit-hyphenate-limit-after:6]">
                           {r.deviceName}
                         </span>
                       </div>
