@@ -10,6 +10,16 @@ export async function fetchRelayState(deviceId: string): Promise<boolean | null>
   }
 }
 
+export async function fetchDeviceIp(deviceId: string, gen: 1 | 3 = 1): Promise<string | null> {
+  try {
+    const res = await fetch(`${PROXY_URL}/${deviceId}/${gen === 3 ? "rpc/WiFi.GetStatus" : "status"}`);
+    const data = await res.json();
+    return (gen === 3 ? data.sta_ip : data.wifi_sta.ip) || null;
+  } catch {
+    return null;
+  }
+}
+
 export async function toggleRelay(deviceId: string): Promise<void> {
   await fetch(`${PROXY_URL}/${deviceId}/relay/0?turn=toggle`).catch(() => {});
 }

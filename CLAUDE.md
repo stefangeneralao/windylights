@@ -30,7 +30,7 @@ Browser (home WiFi)
 
 ## Devices
 
-Defined in `src/lib/devices.ts` (id, name, gen, ip). Request routing (id → IP) lives in `/etc/caddy/Caddyfile` on the Pi; the `ip` in the app is only used to link to the Shelly dashboard.
+Defined in `src/lib/devices.ts` (id, name, gen). The id → IP mapping lives in `/etc/caddy/Caddyfile` on the Pi. The dashboard link on the device page gets its IP from the device itself.
 
 | id        | name                       | gen | IP            |
 | --------- | -------------------------- | --- | ------------- |

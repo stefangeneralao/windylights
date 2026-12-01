@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { ExternalLink } from "lucide-react";
 import { devices } from "../lib/devices";
-import { fetchSchedule, saveSchedule, fetchRelayState, type ScheduleRule } from "../lib/api";
+import { fetchSchedule, saveSchedule, fetchRelayState, fetchDeviceIp, type ScheduleRule } from "../lib/api";
 import { DeviceNotFound } from "./DeviceNotFound";
 import { DeviceDetailHeader } from "./DeviceDetailHeader";
 import { ScheduleSection } from "./ScheduleSection";
@@ -15,6 +15,7 @@ export function DeviceDetail() {
   const [rules, setRules] = useState<ScheduleRule[] | null>(null);
   const [saveStatus, setSaveStatus] = useState<"idle" | "saving" | "ok" | "error">("idle");
   const [isOn, setIsOn] = useState<boolean | null>(null);
+  const [ip, setIp] = useState<string | null>(null);
 
   useEffect(() => {
     if (!id) return;
@@ -22,6 +23,7 @@ export function DeviceDetail() {
       setRules(r ? [...r].sort((a, b) => a.time.localeCompare(b.time)) : r),
     );
     fetchRelayState(id).then(setIsOn);
+    fetchDeviceIp(id, device?.gen ?? 1).then(setIp);
   }, [id]);
 
   async function save(updated: ScheduleRule[]) {
@@ -69,16 +71,21 @@ export function DeviceDetail() {
       <DeviceDetailHeader name={device.name} isOn={isOn} onBack={() => navigate(-1)} />
       <div className="flex-1 min-h-0 overflow-y-auto">
         <div className="max-w-sm mx-auto px-4 pb-28 flex flex-col gap-6">
-          <a
-            href={`http://${device.ip}`}
-            target="_blank"
-            rel="noreferrer"
-            aria-label={`Open Shelly dashboard at ${device.ip}`}
-            className="self-start min-h-[44px] flex items-center gap-2 px-1 text-sm font-semibold text-zinc-500 hover:text-zinc-900 transition-colors"
-          >
-            {device.ip}
-            <ExternalLink size={14} />
-          </a>
+          {/* Fixed height so the page does not jump when the IP loads */}
+          <div className="min-h-[44px] flex">
+            {ip && (
+              <a
+                href={`http://${ip}`}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={`Open Shelly dashboard at ${ip}`}
+                className="min-h-[44px] flex items-center gap-2 px-1 text-sm font-semibold text-zinc-500 hover:text-zinc-900 transition-colors"
+              >
+                {ip}
+                <ExternalLink size={14} />
+              </a>
+            )}
+          </div>
           <ScheduleSection
             rules={rules}
             saveStatus={saveStatus}
