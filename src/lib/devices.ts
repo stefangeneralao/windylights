@@ -12,4 +12,5 @@ export const devices: Device[] = [
   { id: "shelly-4", name: "Hylla" },
   { id: "shelly-5", name: "Soffa" },
   { id: "shelly-6", name: "Slinga sovrum", gen: 3 },
+  { id: "shelly-7", name: "Julslinga utomhus", gen: 3 },
 ];
