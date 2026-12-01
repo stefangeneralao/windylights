@@ -32,16 +32,20 @@ Browser (home WiFi)
 
 Defined in `src/lib/devices.ts` (id, name, gen). The id → IP mapping lives in `/etc/caddy/Caddyfile` on the Pi.
 
-| id       | name              | gen | IP            |
-| -------- | ----------------- | --- | ------------- |
-| shelly-0 | Plantor           | 1   | 192.168.0.200 |
-| shelly-1 | MUST              | 1   | 192.168.0.201 |
-| shelly-2 | Aniniput          | 3   | 192.168.0.202 |
-| shelly-3 | Kontor            | 1   | 192.168.0.203 |
-| shelly-4 | Hylla             | 1   | 192.168.0.204 |
-| shelly-5 | Soffa             | 1   | 192.168.0.205 |
-| shelly-6 | Slinga sovrum     | 3   | 192.168.0.206 |
-| shelly-7 | Julslinga utomhus | 3   | 192.168.0.236 |
+| id        | name              | gen | IP            |
+| --------- | ----------------- | --- | ------------- |
+| shelly-0  | Plantor           | 1   | 192.168.0.200 |
+| shelly-1  | Jul sovrum        | 1   | 192.168.0.201 |
+| shelly-2  | Aniniput          | 3   | 192.168.0.202 |
+| shelly-3  | Kontor            | 1   | 192.168.0.203 |
+| shelly-4  | Matbord           | 1   | 192.168.0.204 |
+| shelly-5  | Soffa             | 1   | 192.168.0.205 |
+| shelly-6  | Slinga sovrum     | 3   | 192.168.0.206 |
+| shelly-7  | Julslinga utomhus | 3   | 192.168.0.236 |
+| shelly-8  | Plug 53           | 3   | 192.168.0.53  |
+| shelly-9  | Plug 112          | 3   | 192.168.0.112 |
+| shelly-10 | Plug 113          | 1   | 192.168.0.113 |
+| shelly-11 | Plug 151          | 3   | 192.168.0.151 |
 
 When adding or moving a device, update `src/lib/devices.ts`, the Caddyfile and this table.
 
