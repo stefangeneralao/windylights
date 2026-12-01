@@ -30,12 +30,12 @@ Browser (home WiFi)
 
 ## Devices
 
-Defined in `src/lib/devices.ts` (id, name, gen). The id → IP mapping lives in `/etc/caddy/Caddyfile` on the Pi.
+Defined in `src/lib/devices.ts` (id, name, gen, ip). Request routing (id → IP) lives in `/etc/caddy/Caddyfile` on the Pi; the `ip` in the app is only used to link to the Shelly dashboard.
 
 | id        | name                       | gen | IP            |
 | --------- | -------------------------- | --- | ------------- |
 | shelly-0  | Plantor                    | 1   | 192.168.0.200 |
-| shelly-1  | Jul sovrum                 | 1   | 192.168.0.201 |
+| shelly-1  | Julstjärna sovrum          | 1   | 192.168.0.201 |
 | shelly-2  | Aniniput                   | 3   | 192.168.0.202 |
 | shelly-3  | Kontor                     | 1   | 192.168.0.203 |
 | shelly-4  | Matbord                    | 1   | 192.168.0.204 |

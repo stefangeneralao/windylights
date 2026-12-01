@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
+import { ExternalLink } from "lucide-react";
 import { devices } from "../lib/devices";
 import { fetchSchedule, saveSchedule, fetchRelayState, type ScheduleRule } from "../lib/api";
 import { DeviceNotFound } from "./DeviceNotFound";
@@ -68,6 +69,16 @@ export function DeviceDetail() {
       <DeviceDetailHeader name={device.name} isOn={isOn} onBack={() => navigate(-1)} />
       <div className="flex-1 min-h-0 overflow-y-auto">
         <div className="max-w-sm mx-auto px-4 pb-28 flex flex-col gap-6">
+          <a
+            href={`http://${device.ip}`}
+            target="_blank"
+            rel="noreferrer"
+            aria-label={`Open Shelly dashboard at ${device.ip}`}
+            className="self-start min-h-[44px] flex items-center gap-2 px-1 text-sm font-semibold text-zinc-500 hover:text-zinc-900 transition-colors"
+          >
+            {device.ip}
+            <ExternalLink size={14} />
+          </a>
           <ScheduleSection
             rules={rules}
             saveStatus={saveStatus}
